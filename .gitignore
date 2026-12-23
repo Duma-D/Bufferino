@@ -1,0 +1,21 @@
+# Private project documentation
+/docs/
+
+# Generated release packages and Lua bytecode
+/dist/
+*.luac
+
+# Local editor and assistant settings
+/.vscode/
+/.idea/
+/.codex/
+*.swp
+*~
+
+# Local logs, backups and OS metadata
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
