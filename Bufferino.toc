@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Bufferino
+## Notes: Nearby player buff assistant
+## SavedVariables: BufferinoOrders, BufferinoClassOrders
+## Version: 0.1.10
+## License: MIT
+
+Diagnostics.lua
+Classes.lua
+Classes\Paladin.lua
+Ranks.lua
+Buffs.lua
+Scanner.lua
+Probe.lua
+Keybind.lua
+Panel.lua
