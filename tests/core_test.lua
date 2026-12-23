@@ -32,7 +32,8 @@ function tests.saved_priorities()
     BufferinoClassOrders={TEST={MAGE={"Example"}}}
     BufferinoOrders={ROGUE={"Kings","Kings","bad","Might"},HUNTER={}}
     start()
-    assert(table.concat(Bufferino.priorities.ROGUE,",")=="Kings,Might" and #Bufferino.priorities.HUNTER==0)
+    assert(table.concat(Bufferino.priorities.ROGUE,",")=="Kings,Might,Sanctuary,Light,Wisdom")
+    assert(#Bufferino.priorities.HUNTER==0)
     for _,f in ipairs(frames) do
         if f.caption=="Down" then f.scripts.OnClick() break end
     end

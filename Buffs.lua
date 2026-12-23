@@ -6,14 +6,18 @@ Bufferino.priorities = {}
 function Bufferino.loadOrders(saved)
     for _, class in ipairs(Bufferino.targetClasses) do
         local order, seen = {}, {}
-        local row = type(saved) == "table" and saved[class]
-        if type(row) ~= "table" then row = provider.defaults[class] or provider.fallback end
-        for _, name in ipairs(row) do
+        local savedPriorities = type(saved) == "table" and saved[class]
+        local hasSaved = type(savedPriorities) == "table"
+        local priorities = hasSaved and savedPriorities or provider.defaults[class] or provider.fallback
+        for _, name in ipairs(priorities) do
             for _, valid in ipairs(provider.options) do
                 if name == valid and not seen[name] then
                     order[#order+1], seen[name] = name, true
                 end
             end
+        end
+        if hasSaved and provider.extendLegacyOrder and not saved.fullDefaults then
+            provider.extendLegacyOrder(class, order, seen)
         end
         Bufferino.priorities[class] = order
     end
@@ -27,7 +31,10 @@ function Bufferino.restoreOrders()
         BufferinoOrders = nil
     end
     Bufferino.loadOrders(saved)
-    BufferinoClassOrders[Bufferino.playerClass] = Bufferino.priorities
+    -- Keep migration metadata out of the class rows printed by /bufferino priorities.
+    local stored = {fullDefaults=true}
+    for class,order in pairs(Bufferino.priorities) do stored[class] = order end
+    BufferinoClassOrders[Bufferino.playerClass] = stored
 end
 
 local families, names, known

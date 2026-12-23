@@ -2,7 +2,7 @@
 ## Title: Bufferino
 ## Notes: Nearby player buff assistant
 ## SavedVariables: BufferinoOrders, BufferinoClassOrders
-## Version: 0.1.10
+## Version: 0.1.11
 ## License: MIT
 
 Diagnostics.lua

@@ -29,7 +29,7 @@ local function button(parent,x,y,width,text,action)
     b:SetScript("OnClick",action)
     return b
 end
-label(panel,14,12,"GameFontNormalLarge","Bufferino  0.1.10")
+label(panel,14,12,"GameFontNormalLarge","Bufferino  0.1.11")
 button(panel,290,7,30,"X",function() panel:Hide() end)
 local status = label(panel,14,40,"GameFontHighlight","Stopped")
 local summary = label(panel,14,63,"GameFontNormalSmall","")
@@ -60,7 +60,7 @@ local function draw()
     title:SetText(key)
     local all, enabled = {}, {}
     for i,name in ipairs(order) do all[i], enabled[name] = name,true end
-    for _,name in ipairs(options) do
+    for _,name in ipairs(Bufferino.provider.defaults[key] or Bufferino.provider.fallback) do
         if not enabled[name] then all[#all+1] = name end
     end
     for i,row in ipairs(rows) do

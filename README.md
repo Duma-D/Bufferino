@@ -1,8 +1,8 @@
-# Bufferino
+﻿# Bufferino
 
 Bufferino helps Paladins in **World of Warcraft: Forever** find nearby friendly players and give them a useful blessing. **One key handles both selection and casting.** No manual targeting or player-created macros are required.
 
-**Version 0.1.10 · Interface 16001 · Paladin only**
+**Version 0.1.11 · Interface 16001 · Paladin only**
 
 The one-key workflow has been tested successfully in-game with friendly player cycling. Each cast requires a keypress, and some players take two presses to buff.
 
@@ -40,7 +40,20 @@ Bufferino checks your current target, group members, and visible friendly namepl
 - **Cast readiness.** The assistant checks spell usability, mana, cooldown, and range before preparing a cast. It pauses during combat.
 - **Movable panel.** Check the selected blessing, cast feedback, and any reported errors.
 
-For example, Mages default to **Wisdom → Kings**. If another Paladin supplied Wisdom, Bufferino can offer Kings. If you supplied either blessing, it skips the Mage. This prevents a loop where each new blessing replaces your previous one.
+### Default priorities
+
+Each row runs from highest to lowest priority. Bufferino skips unlearned spells, so a listed option may never be offered on your client.
+
+| Recipient | First | Second | Third | Fourth | Fifth |
+| --- | --- | --- | --- | --- | --- |
+| Warrior, Rogue | Might | Kings | Sanctuary | Light | Wisdom |
+| Hunter, Shaman | Wisdom | Kings | Might | Sanctuary | Light |
+| Mage, Warlock, Priest | Wisdom | Kings | Sanctuary | Light | Might |
+| Paladin, Druid | Kings | Wisdom | Might | Sanctuary | Light |
+
+For example, a Hunter with Wisdom and Kings from two other Paladins can receive Might from you. If either blessing is yours, Bufferino skips that Hunter.
+
+The first load of 0.1.11 appends previously omitted options after your saved choices. It preserves empty lists and disabled former defaults. Older settings cannot distinguish an omitted option from one you enabled and later disabled, so check **Priorities** after upgrading. Subsequent changes are saved as chosen.
 
 Bufferino only offers normal, single-target blessings. It can recognize Greater Blessings on the target. Paladin Auras stay under your control.
 
