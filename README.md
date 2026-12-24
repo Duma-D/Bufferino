@@ -2,7 +2,7 @@
 
 Bufferino helps Paladins in **World of Warcraft: Forever** find nearby friendly players and give them a useful blessing. **One key handles both selection and casting.** No manual targeting or player-created macros are required.
 
-**Version 0.1.11 · Interface 16001 · Paladin only**
+**Version 0.1.12 · Interface 16001 · Paladin only for now**
 
 The one-key workflow has been tested successfully in-game with friendly player cycling. Each cast requires a keypress, and some players take two presses to buff.
 
@@ -38,6 +38,7 @@ Bufferino checks your current target, group members, and visible friendly namepl
 - **Class priorities.** Open **Priorities** to reorder, enable, or disable Might, Wisdom, Kings, Sanctuary, and Light for each class. Preferences are saved across characters on your account.
 - **Blessing checks.** Bufferino follows your priority order to find the first blessing you know that the target lacks. It skips a target if it detects any recognized blessing from you, even one you disabled in settings.
 - **Cast readiness.** The assistant checks spell usability, mana, cooldown, and range before preparing a cast. It pauses during combat.
+- **Line of sight.** When WoW reports that a player is out of sight, Bufferino immediately looks for another recipient. The blocked player becomes eligible again after eight seconds. Your next keypress performs the prepared action.
 - **Movable panel.** Check the selected blessing, cast feedback, and any reported errors.
 
 ### Default priorities

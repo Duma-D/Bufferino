@@ -29,7 +29,7 @@ local function button(parent,x,y,width,text,action)
     b:SetScript("OnClick",action)
     return b
 end
-label(panel,14,12,"GameFontNormalLarge","Bufferino  0.1.11")
+label(panel,14,12,"GameFontNormalLarge","Bufferino  0.1.12")
 button(panel,290,7,30,"X",function() panel:Hide() end)
 local status = label(panel,14,40,"GameFontHighlight","Stopped")
 local summary = label(panel,14,63,"GameFontNormalSmall","")
@@ -126,6 +126,7 @@ RegisterStateDriver(cast,"lock","[combat] combat; safe")
 RegisterStateDriver(cast,"visibility","[combat] hide; show")
 local armed, recipient, selected, spell, display
 local pending, ticker, clicking
+local refreshAfterClick
 local cycleMode, selecting = false, false
 local function clear()
     selecting = false
@@ -279,6 +280,10 @@ cast:SetScript("PostClick",function(_,_,down)
             Bufferino.deferPlayer(pending.guid)
         end
         clear()
+        if refreshAfterClick then
+            refreshAfterClick = false
+            refresh()
+        end
         if pending and pending.unit=="cycle" and not pending.completed then
             finish("Selection command not confirmed")
         end
@@ -311,6 +316,21 @@ local function result(event,unit,a,b,c)
     end
     if event == "UI_ERROR_MESSAGE" then
         local message = Bufferino.read(a)
+        if pending.guid and type(message) == "string" and
+            (message == SPELL_FAILED_LINE_OF_SIGHT or message == "Target not in line of sight"
+                or message == "Target not in line of sight.") then
+            -- The target token can already belong to another player when
+            -- the error arrives. Defer the GUID captured on this keypress.
+            Bufferino.deferPlayer(pending.guid)
+            finish("Line of sight blocked. Skipping this player.")
+            if clicking then
+                refreshAfterClick = true
+            elseif not InCombatLockdown() then
+                clear()
+                refresh()
+            end
+            return
+        end
         if type(message) == "string" and not rankFailure(message) then
             summary:SetText(message)
             pending.error=message

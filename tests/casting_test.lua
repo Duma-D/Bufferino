@@ -102,4 +102,31 @@ function tests.combat_lockdown()
     assert(not active())
 end
 
+function tests.line_of_sight_moves_on_then_expires()
+    readyTarget()
+    nearby[PRIMARY_PLATE] = "nextMage"
+    keyDown()
+    SPELL_FAILED_LINE_OF_SIGHT = "Localized sight error"
+    events.scripts.OnEvent(events,"UI_ERROR_MESSAGE",MOCK_ERROR_TYPE,SPELL_FAILED_LINE_OF_SIGHT)
+    afterClick()
+    expectAction(WISDOM_R1, PRIMARY_PLATE)
+    assert(nextUnit()==PRIMARY_PLATE)
+    waitPastPlayerRetry()
+    assert(nextUnit()=="target")
+end
+
+function tests.late_line_of_sight_error_defers_original_player()
+    readyTarget()
+    nearby[PRIMARY_PLATE] = guid
+    keyDown()
+    afterClick()
+    guid="newTarget"
+    events.scripts.OnEvent(events,"UI_ERROR_MESSAGE",MOCK_ERROR_TYPE,"Target not in line of sight")
+    expectAction(WISDOM_R1,"target")
+    guid=nil
+    assert(not nextUnit())
+    waitPastPlayerRetry()
+    assert(nextUnit()==PRIMARY_PLATE)
+end
+
 return tests
